@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AQA GCSE Chemistry: Unit 2 Flashcards</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .perspective {
+            perspective: 1000px;
+        }
+        .preserve-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .card-inner {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .flipped {
+            transform: rotateY(180deg);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen flex flex-col items-center py-8 px-4 font-sans text-slate-800">
+
+    <div class="max-w-2xl w-full">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-indigo-700 mb-2">Bonding & Structure</h1>
+        </header>
+
+        <!-- Stats and Category -->
+        <div class="flex justify-between items-center mb-4 px-2">
+            <span id="category-badge" class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-semibold uppercase tracking-wider">
+                Loading...
+            </span>
+            <span id="progress-text" class="text-slate-500 font-medium">
+                Card 0 of 0
+            </span>
+        </div>
+
+        <!-- Flashcard Container -->
+        <div class="perspective w-full h-80 cursor-pointer mb-8" onclick="toggleFlip()">
+            <div id="card-inner" class="card-inner relative w-full h-full preserve-3d shadow-xl rounded-2xl">
+                
+                <!-- Front (Keyword) -->
+                <div class="absolute inset-0 backface-hidden bg-white rounded-2xl flex flex-col items-center justify-center p-8 text-center border-2 border-indigo-50">
+                    <p class="text-xs text-indigo-400 font-bold mb-4 uppercase tracking-widest">Keyword</p>
+                    <h2 id="card-keyword" class="text-3xl md:text-4xl font-extrabold text-slate-800 leading-tight">...</h2>
+                    <p class="mt-8 text-slate-400 text-sm italic">Click to flip</p>
+                </div>
+
+                <!-- Back (Definition) -->
+                <div class="absolute inset-0 backface-hidden rotate-y-180 bg-indigo-600 rounded-2xl flex flex-col items-center justify-center p-8 text-center text-white">
+                    <p class="text-xs text-indigo-200 font-bold mb-4 uppercase tracking-widest">Definition</p>
+                    <p id="card-definition" class="text-lg md:text-xl font-medium leading-relaxed italic">...</p>
+                    <p class="mt-8 text-indigo-200 text-sm">Click to see keyword</p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="grid grid-cols-3 gap-4 mb-8">
+            <button onclick="navigate(-1)" class="bg-white hover:bg-slate-50 text-slate-700 font-bold py-4 rounded-xl shadow-sm border border-slate-200 transition-all active:scale-95">
+                Previous
+            </button>
+            <button onclick="toggleFlip()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-xl shadow-lg transition-all active:scale-95">
+                Flip
+            </button>
+            <button onclick="navigate(1)" class="bg-white hover:bg-slate-50 text-slate-700 font-bold py-4 rounded-xl shadow-sm border border-slate-200 transition-all active:scale-95">
+                Next
+            </button>
+        </div>
+
+        <!-- Extra Tools -->
+        <div class="flex justify-center gap-4">
+            <button onclick="shuffleCards()" class="text-slate-500 hover:text-indigo-600 flex items-center gap-2 font-medium transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                Shuffle Deck
+            </button>
+        </div>
+
+        <!-- Instructions -->
+        <div class="mt-12 p-6 glass-panel rounded-xl text-sm text-slate-600">
+            <h3 class="font-bold mb-2 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Study Guide
+            </h3>
+            <ul class="space-y-1 list-disc list-inside">
+                <li>Focus on the three types of strong chemical bonds: <strong>Ionic</strong>, <strong>Covalent</strong>, and <strong>Metallic</strong>.</li>
+                <li>Understand why some substances conduct electricity while others don't.</li>
+                <li>Use <kbd class="px-1 py-0.5 bg-slate-200 rounded">Space</kbd> to flip and <kbd class="px-1 py-0.5 bg-slate-200 rounded">Arrows</kbd> to navigate.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const flashcards = [
+            // Ionic Bonding
+            { cat: "Ionic Bonding", q: "Ionic Bond", a: "The electrostatic attraction between oppositely charged ions, formed by the transfer of electrons from a metal to a non-metal." },
+            { cat: "Ionic Bonding", q: "Ion", a: "An atom or group of atoms that has gained or lost electrons, resulting in a positive or negative charge." },
+            { cat: "Ionic Bonding", q: "Giant Ionic Lattice", a: "A regular three-dimensional structure of many oppositely charged ions held together by strong ionic bonds." },
+            
+            // Covalent Bonding
+            { cat: "Covalent Bonding", q: "Covalent Bond", a: "A chemical bond formed when two non-metal atoms share a pair of electrons." },
+            { cat: "Covalent Bonding", q: "Simple Molecular Substance", a: "Substances with small molecules held together by weak intermolecular forces. They have low melting points." },
+            { cat: "Covalent Bonding", q: "Giant Covalent Structure", a: "Large structures where all atoms are linked by strong covalent bonds (e.g., Diamond, Graphite, Silicon Dioxide)." },
+            { cat: "Covalent Bonding", q: "Graphite", a: "A form of carbon where atoms form layers of hexagonal rings. Conducts electricity because of delocalised electrons." },
+            { cat: "Covalent Bonding", q: "Fullerenes", a: "Molecules of carbon atoms with hollow shapes, based on hexagonal rings of carbon atoms (e.g., Buckminsterfullerene)." },
+            
+            // Metallic Bonding
+            { cat: "Metallic Bonding", q: "Metallic Bond", a: "The attraction between positive metal ions and the 'sea' of delocalised electrons." },
+            { cat: "Metallic Bonding", q: "Delocalised Electrons", a: "Electrons that are not bound to a specific atom and are free to move through the whole structure." },
+            { cat: "Metallic Bonding", q: "Alloy", a: "A mixture of two or more elements, at least one of which is a metal. Harder than pure metals because layers are distorted." },
+            
+            // States of Matter
+            { cat: "States of Matter", q: "Polymer", a: "Very large molecules made of many small repeating units (monomers) linked by strong covalent bonds." },
+            { cat: "States of Matter", q: "Intermolecular Forces", a: "Forces of attraction between molecules. These are broken when a simple molecular substance melts or boils." },
+            { cat: "States of Matter", q: "States of Matter", a: "Solid (s), Liquid (l), Gas (g), and Aqueous (aq) representing the physical form of a substance." },
+            
+            // Nanoparticles
+            { cat: "Nanoparticles", q: "Nanoparticle", a: "A particle that is between 1 and 100 nanometres in size. They have a very high surface area to volume ratio." }
+        ];
+
+        let currentIndex = 0;
+        let isFlipped = false;
+
+        const cardInner = document.getElementById('card-inner');
+        const cardKeyword = document.getElementById('card-keyword');
+        const cardDefinition = document.getElementById('card-definition');
+        const categoryBadge = document.getElementById('category-badge');
+        const progressText = document.getElementById('progress-text');
+
+        function updateCard() {
+            const card = flashcards[currentIndex];
+            
+            // Reset flip before changing text (smooth transition)
+            if (isFlipped) {
+                toggleFlip();
+                setTimeout(() => {
+                    setContent(card);
+                }, 300);
+            } else {
+                setContent(card);
+            }
+            
+            progressText.innerText = `Card ${currentIndex + 1} of ${flashcards.length}`;
+        }
+
+        function setContent(card) {
+            cardKeyword.innerText = card.q;
+            cardDefinition.innerText = card.a;
+            categoryBadge.innerText = card.cat;
+        }
+
+        function toggleFlip() {
+            isFlipped = !isFlipped;
+            if (isFlipped) {
+                cardInner.classList.add('flipped');
+            } else {
+                cardInner.classList.remove('flipped');
+            }
+        }
+
+        function navigate(direction) {
+            currentIndex += direction;
+            if (currentIndex >= flashcards.length) currentIndex = 0;
+            if (currentIndex < 0) currentIndex = flashcards.length - 1;
+            updateCard();
+        }
+
+        function shuffleCards() {
+            for (let i = flashcards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [flashcards[i], flashcards[j]] = [flashcards[j], flashcards[i]];
+            }
+            currentIndex = 0;
+            updateCard();
+        }
+
+        // Keyboard Controls
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                toggleFlip();
+            } else if (e.code === 'ArrowRight') {
+                navigate(1);
+            } else if (e.code === 'ArrowLeft') {
+                navigate(-1);
+            }
+        });
+
+        // Initial Load
+        updateCard();
+    </script>
+</body>
+</html>
